@@ -27,14 +27,14 @@
 #'   to use for fitting. Possible engines are listed below. The default for this
 #'   model is `"clustra"`.
 #'
-#' #param fit A single character string specifying what model or method is
+#' @param fit A single character string specifying what model or method is
 #'   utilized to create a trajectory that is used to represent
 #'   each identified cluster. As of right now, the only supported
 #'   model is "cubic spline".
 #' #param algorithm A single character string specifying the algorithm
 #'   used to cluster different trajectories. As of right now, the only
 #'   algorithm supported is "kmeans".
-#' #param distance A single character string specifying the
+#' @param distance A single character string specifying the
 #'   distance metric used to determine how similar or dissimilar two
 #'   different trajectories are from one another. As for right now, the only
 #'   supported distance metric is "MSE".
@@ -177,3 +177,50 @@ translate_tidyclust.traj_k_means <- function(x, engine = x$engine, ...) {
 ########
 
 # ------------------------------------------------------------------------------
+
+#' Simple Wrapper around clustra clustra
+#'
+#' This wrapper runs `clustra::clustra()` and adds a check that `centers` is
+#' specified. And reorders the clusters.
+#'
+#' @inheritParams clustra::clustra
+#' @param ... Other arguments passed to `clustra::clustra()`
+#'
+#' @return Result from `clustra::clustra()`
+#' @keywords internal
+#' @export
+.traj_k_means_fit_clustra <- function(data, k = NULL, ...) {
+  if (is.null(k)) {
+    cli::cli_abort(
+      "Please specify {.arg num_clust} to be able to fit specification.",
+      call = call("fit")
+    )
+  }
+
+  # not sure how to access number of traj
+  print(data)
+  print(class(data))
+  #if (length(k) == 1) {
+    #n_distinct <- length(unique(data$id))
+    #if (k > n_distinct) {
+      #cli::cli_abort(
+        #c(
+          #"{.arg num_clusters} must be at most the number of distinct data
+          #points ({n_distinct}).",
+          #"i" = "{.arg num_clusters} was set to {centers}."
+        #),
+        #call = call("fit")
+      #)
+    #}
+  #}
+
+  res <- clustra::clustra(data, k, ...)
+  new_order <- unique(res$group)
+  #res$cluster <- set_names(order(new_order)[res$cluster], names(res$cluster))
+  #res$centers <- res$centers[new_order, , drop = FALSE]
+  #res$withinss <- res$withinss[new_order]
+  #res$size <- res$size[new_order]
+  #attr(res, "training_data") <- data
+  res
+}
+

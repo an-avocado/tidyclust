@@ -9,13 +9,13 @@ make_traj_k_means <- function() {
 
   modelenv::set_model_engine("traj_k_means", "partition", "clustra")
   modelenv::set_dependency(
-    model = "k_means",
+    model = "traj_k_means",
     mode = "partition",
     eng = "clustra",
     pkg = "clustra"
   )
   modelenv::set_dependency(
-    model = "k_means",
+    model = "traj_k_means",
     mode = "partition",
     eng = "clustra",
     pkg = "tidyclust"
@@ -57,7 +57,7 @@ make_traj_k_means <- function() {
 
   modelenv::set_pred(
     model = "traj_k_means",
-    eng = "stats",
+    eng = "clustra",
     mode = "partition",
     type = "cluster",
     value = list(

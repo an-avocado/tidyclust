@@ -15,21 +15,22 @@ possible value for this model is "partition".}
 
 \item{engine}{A single character string specifying what computational engine
 to use for fitting. Possible engines are listed below. The default for this
-model is \code{"clustra"}.
+model is \code{"clustra"}.}
 
-#param fit A single character string specifying what model or method is
+\item{num_clusters}{Positive integer, number of clusters in model (optional?).}
+
+\item{fit}{A single character string specifying what model or method is
 utilized to create a trajectory that is used to represent
 each identified cluster. As of right now, the only supported
 model is "cubic spline".
 #param algorithm A single character string specifying the algorithm
 used to cluster different trajectories. As of right now, the only
-algorithm supported is "kmeans".
-#param distance A single character string specifying the
+algorithm supported is "kmeans".}
+
+\item{distance}{A single character string specifying the
 distance metric used to determine how similar or dissimilar two
 different trajectories are from one another. As for right now, the only
 supported distance metric is "MSE".}
-
-\item{num_clusters}{Positive integer, number of clusters in model (optional?).}
 }
 \value{
 A \code{traj_k_means} cluster specification.

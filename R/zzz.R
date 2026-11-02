@@ -6,6 +6,7 @@
   make_db_clust()
   make_gm_clust()
   make_mean_shift()
+  make_traj_k_means()
 
   s3_register("generics::required_pkgs", "cluster_fit")
   s3_register("generics::required_pkgs", "cluster_spec")
