@@ -34,7 +34,7 @@
 #' #param algorithm A single character string specifying the algorithm
 #'   used to cluster different trajectories. As of right now, the only
 #'   algorithm supported is "kmeans".
-#' @param distance A single character string specifying the
+#' #param distance A single character string specifying the
 #'   distance metric used to determine how similar or dissimilar two
 #'   different trajectories are from one another. As for right now, the only
 #'   supported distance metric is "MSE".
@@ -189,17 +189,20 @@ translate_tidyclust.traj_k_means <- function(x, engine = x$engine, ...) {
 #' @return Result from `clustra::clustra()`
 #' @keywords internal
 #' @export
-.traj_k_means_fit_clustra <- function(data, k = NULL, ...) {
-  if (is.null(k)) {
-    cli::cli_abort(
-      "Please specify {.arg num_clust} to be able to fit specification.",
-      call = call("fit")
-    )
-  }
+.traj_k_means_fit_clustra <- function(data, k, ...) {
+  #if (is.null(k)) {
+    #cli::cli_abort(
+      #"Please specify {.arg num_clust} to be able to fit specification.",
+      #call = call("fit")
+    #)
+  #}
 
   # not sure how to access number of traj
-  print(data)
-  print(class(data))
+  #print(data)
+  #print(class(data))
+
+  data <- as.data.frame(data)
+
   #if (length(k) == 1) {
     #n_distinct <- length(unique(data$id))
     #if (k > n_distinct) {

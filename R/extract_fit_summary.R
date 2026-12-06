@@ -417,7 +417,7 @@ extract_fit_summary.ms_meanShiftR <- function(
 
 #' @export
 extract_fit_summary.Mclust <- function(object, ...) {
-  clusts <- extract_cluster_assignment(object, ...)$.cluster
+  clusts <- extract_cluster_assignment( object, ...)$.cluster
   n_clust <- dplyr::n_distinct(clusts)
   training_data <- attr(object, "training_data")
 
@@ -462,5 +462,68 @@ extract_fit_summary.Mclust <- function(object, ...) {
     ),
     orig_labels = NULL,
     cluster_assignments = clusts
+  )
+}
+
+#' @export
+extract_fit_summary.list <- function(
+    object,
+    ...,
+    prefix = "Cluster_",
+    labels = NULL
+) {
+
+  # note that obs are traj
+
+  #n_clusters <- object$k
+  #names <- make_cluster_labels(n_clusters, prefix, labels)
+  #names <- factor(names)
+
+  names <- make_cluster_labels(object$k, prefix, labels) |> factor()
+
+  #cluster_assignments <- factor(object$data_group)
+  cluster_assignments <- factor(object$group)
+
+  centroids <- tibble::tibble(object$tps)
+
+  #members <- object$group |>
+    #table() |>
+    #as.numeric()
+
+  members <- object$counts
+
+  colnames(object$loss) <- c(1:object$k)
+  mse <- object$loss |>
+    as_tibble() |>
+    bind_cols("cluster" = object$group) |>
+    pivot_longer(
+      cols = c(1:object$k),
+      names_to = "traj_rep",
+      values_to = "mse"
+    ) |>
+    filter(cluster == traj_rep) |>
+    select(-traj_rep) |>
+    group_by(cluster) |>
+    summarize(sum = sum(mse),
+              mean = mean(mse)
+    )
+
+  list(
+    cluster_names = names,
+    centroids = centroids,
+    n_members = members,
+
+    # how to do
+    #sse_within_total_total = object$withinss,
+    average_mse = mse$mean,
+
+    # how to do
+    #sse_total = object$deviance,
+    mse_total = sum(mse$mean),
+
+    #orig_labels = unname(object$cluster),
+    orig_labels = object$group,
+
+    cluster_assignments = cluster_assignments
   )
 }

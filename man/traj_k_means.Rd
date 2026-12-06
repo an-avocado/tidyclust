@@ -25,9 +25,8 @@ each identified cluster. As of right now, the only supported
 model is "cubic spline".
 #param algorithm A single character string specifying the algorithm
 used to cluster different trajectories. As of right now, the only
-algorithm supported is "kmeans".}
-
-\item{distance}{A single character string specifying the
+algorithm supported is "kmeans".
+#param distance A single character string specifying the
 distance metric used to determine how similar or dissimilar two
 different trajectories are from one another. As for right now, the only
 supported distance metric is "MSE".}
